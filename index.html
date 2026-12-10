@@ -1,118 +1,11 @@
-<div class="container">
-  <h1>Конструктор артикулов</h1>
-
-  <div class="sku-box">
-    <div id="skuOutput" class="sku-value">
-      <span class="sku-placeholder">Выберите раздел...</span>
-    </div>
-    <button type="button" class="copy-btn" id="copyBtn">Копировать</button>
-  </div>
-
-  <!-- 1. Раздел -->
-  <div class="field-group">
-    <label class="field-label" for="sectionSelect">Раздел</label>
-    <select id="sectionSelect">
-      <option value="">— Выберите раздел —</option>
-      <option value="1">Ювелирные изделия (1)</option>
-      <option value="2">Аксессуары (2)</option>
-    </select>
-  </div>
-
-  <!-- 2А. Вид товара: Ювелирные изделия -->
-  <div class="field-group hidden" id="jewelryTypeGroup">
-    <label class="field-label" for="jewelryTypeSelect">Вид товара</label>
-    <select id="jewelryTypeSelect">
-      <option value="">— Выберите вид товара —</option>
-      <option value="1">Кольца (1)</option>
-      <option value="2">Браслеты (2)</option>
-      <option value="3">Колье (3)</option>
-      <option value="4">Серьги (4)</option>
-      <option value="5">Подвеска (5)</option>
-    </select>
-  </div>
-
-  <!-- 2Б. Вид товара: Аксессуары -->
-  <div class="field-group hidden" id="accessoryTypeGroup">
-    <label class="field-label" for="accessoryTypeSelect">Вид товара</label>
-    <select id="accessoryTypeSelect">
-      <option value="">— Выберите вид товара —</option>
-      <option value="1">Сумки / шопперы (1)</option>
-      <option value="2">Шкатулки (2)</option>
-    </select>
-  </div>
-
-  <!-- 3А. Порядковый номер и размер (для Колец) -->
-  <div class="field-group hidden" id="ringDetailsGroup">
-    <div class="row-2">
-      <div>
-        <label class="field-label" for="ringNumberInput">Порядковый номер</label>
-        <input type="text" id="ringNumberInput" placeholder="Напр.: 01">
-      </div>
-      <div>
-        <label class="field-label" for="ringSizeInput">Размер</label>
-        <input type="text" id="ringSizeInput" placeholder="Напр.: 17.5">
-      </div>
-    </div>
-  </div>
-
-  <!-- 3Б. Порядковый номер (для Браслетов, Серёг, Подвесок и Аксессуаров) -->
-  <div class="field-group hidden" id="serialNumberGroup">
-    <label class="field-label" for="serialNumberInput">Порядковый номер изделия</label>
-    <input type="text" id="serialNumberInput" placeholder="Введите номер">
-  </div>
-
-  <!-- 3В. Состав колье (чекбоксы) -->
-  <div class="field-group hidden" id="necklaceCompositionGroup">
-    <label class="field-label">Состав колье</label>
-    <div class="checkbox-list" id="compositionCheckboxes">
-      <label class="checkbox-item">
-        <input type="checkbox" value="11"> Большая серебряная подвеска (11)
-      </label>
-      <label class="checkbox-item">
-        <input type="checkbox" value="12"> Большая золотая подвеска (12)
-      </label>
-      <label class="checkbox-item">
-        <input type="checkbox" value="21"> Маленькая серебряная подвеска (21)
-      </label>
-      <label class="checkbox-item">
-        <input type="checkbox" value="22"> Маленькая золотая подвеска (22)
-      </label>
-      <label class="checkbox-item">
-        <input type="checkbox" value="31"> Копье серебряное (31)
-      </label>
-      <label class="checkbox-item">
-        <input type="checkbox" value="32"> Копье золотое (32)
-      </label>
-      <label class="checkbox-item">
-        <input type="checkbox" value="4"> Подвеска 11 косточек (4)
-      </label>
-    </div>
-  </div>
-
-  <!-- 4. Материал (для Ювелирных изделий) -->
-  <div class="field-group hidden" id="materialGroup">
-    <label class="field-label" for="materialSelect">Материал</label>
-    <select id="materialSelect">
-      <option value="">— Выберите материал —</option>
-      <option value="1">Серебро (1)</option>
-      <option value="2">Золото (2)</option>
-    </select>
-  </div>
-
-  <!-- 5. Цвет (появляется после выбора материала) -->
-  <div class="field-group hidden" id="colorGroup">
-    <label class="field-label" for="colorSelect">Цвет</label>
-    <select id="colorSelect">
-      <option value="">— Выберите цвет —</option>
-      <option value="1">Серебристый (1)</option>
-      <option value="2">Золотой (2)</option>
-      <option value="3">Мульти (3)</option>
-    </select>
-  </div>
-
-  <button type="button" class="reset-btn" id="resetBtn">Сбросить всё</button>
-</div>
-* {
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор артикулов</title>
+  <style>
+  * {
   box-sizing: border-box;
 }
 body {
@@ -246,6 +139,124 @@ select:focus, input:focus {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
 }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Конструктор артикулов</h1>
+
+  <div class="sku-box">
+    <div id="skuOutput" class="sku-value">
+      <span class="sku-placeholder">Выберите раздел...</span>
+    </div>
+    <button type="button" class="copy-btn" id="copyBtn">Копировать</button>
+  </div>
+
+  <!-- 1. Раздел -->
+  <div class="field-group">
+    <label class="field-label" for="sectionSelect">Раздел</label>
+    <select id="sectionSelect">
+      <option value="">— Выберите раздел —</option>
+      <option value="1">Ювелирные изделия (1)</option>
+      <option value="2">Аксессуары (2)</option>
+    </select>
+  </div>
+
+  <!-- 2А. Вид товара: Ювелирные изделия -->
+  <div class="field-group hidden" id="jewelryTypeGroup">
+    <label class="field-label" for="jewelryTypeSelect">Вид товара</label>
+    <select id="jewelryTypeSelect">
+      <option value="">— Выберите вид товара —</option>
+      <option value="1">Кольца (1)</option>
+      <option value="2">Браслеты (2)</option>
+      <option value="3">Колье (3)</option>
+      <option value="4">Серьги (4)</option>
+      <option value="5">Подвеска (5)</option>
+    </select>
+  </div>
+
+  <!-- 2Б. Вид товара: Аксессуары -->
+  <div class="field-group hidden" id="accessoryTypeGroup">
+    <label class="field-label" for="accessoryTypeSelect">Вид товара</label>
+    <select id="accessoryTypeSelect">
+      <option value="">— Выберите вид товара —</option>
+      <option value="1">Сумки / шопперы (1)</option>
+      <option value="2">Шкатулки (2)</option>
+    </select>
+  </div>
+
+  <!-- 3А. Порядковый номер и размер (для Колец) -->
+  <div class="field-group hidden" id="ringDetailsGroup">
+    <div class="row-2">
+      <div>
+        <label class="field-label" for="ringNumberInput">Порядковый номер</label>
+        <input type="text" id="ringNumberInput" placeholder="Напр.: 01">
+      </div>
+      <div>
+        <label class="field-label" for="ringSizeInput">Размер</label>
+        <input type="text" id="ringSizeInput" placeholder="Напр.: 17.5">
+      </div>
+    </div>
+  </div>
+
+  <!-- 3Б. Порядковый номер (для Браслетов, Серёг, Подвесок и Аксессуаров) -->
+  <div class="field-group hidden" id="serialNumberGroup">
+    <label class="field-label" for="serialNumberInput">Порядковый номер изделия</label>
+    <input type="text" id="serialNumberInput" placeholder="Введите номер">
+  </div>
+
+  <!-- 3В. Состав колье (чекбоксы) -->
+  <div class="field-group hidden" id="necklaceCompositionGroup">
+    <label class="field-label">Состав колье</label>
+    <div class="checkbox-list" id="compositionCheckboxes">
+      <label class="checkbox-item">
+        <input type="checkbox" value="11"> Большая серебряная подвеска (11)
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" value="12"> Большая золотая подвеска (12)
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" value="21"> Маленькая серебряная подвеска (21)
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" value="22"> Маленькая золотая подвеска (22)
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" value="31"> Копье серебряное (31)
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" value="32"> Копье золотое (32)
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" value="4"> Подвеска 11 косточек (4)
+      </label>
+    </div>
+  </div>
+
+  <!-- 4. Материал (для Ювелирных изделий) -->
+  <div class="field-group hidden" id="materialGroup">
+    <label class="field-label" for="materialSelect">Материал</label>
+    <select id="materialSelect">
+      <option value="">— Выберите материал —</option>
+      <option value="1">Серебро (1)</option>
+      <option value="2">Золото (2)</option>
+    </select>
+  </div>
+
+  <!-- 5. Цвет (появляется после выбора материала) -->
+  <div class="field-group hidden" id="colorGroup">
+    <label class="field-label" for="colorSelect">Цвет</label>
+    <select id="colorSelect">
+      <option value="">— Выберите цвет —</option>
+      <option value="1">Серебристый (1)</option>
+      <option value="2">Золотой (2)</option>
+      <option value="3">Мульти (3)</option>
+    </select>
+  </div>
+
+  <button type="button" class="reset-btn" id="resetBtn">Сбросить всё</button>
+</div>
+<script>
 const sectionSelect = document.getElementById('sectionSelect');
 const jewelryTypeGroup = document.getElementById('jewelryTypeGroup');
 const jewelryTypeSelect = document.getElementById('jewelryTypeSelect');
@@ -440,3 +451,6 @@ resetBtn.addEventListener('click', () => {
   sectionSelect.value = '';
   sectionSelect.dispatchEvent(new Event('change'));
 });
+</script>
+</body>
+
